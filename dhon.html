@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DHON DANIEL | PANTRY BOYZZ</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #082340;
+            color: white;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 900;
+            color: #082340;
+        }
+
+        .logo span {
+            color: #6F63AD;
+        }
+
+        .home-button {
+            background: #6F63AD;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .home-button:hover {
+            background: #FCF201;
+            color: #082340;
+        }
+
+        /* HERO */
+
+        .hero {
+            text-align: center;
+            padding: 70px 20px 40px;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 6vw, 65px);
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #FCF201;
+        }
+
+        .hero p {
+            color: #ccc;
+            font-size: 18px;
+        }
+
+        /* CHARACTER PROFILE */
+
+        .profile-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* PHOTO */
+
+        .photo-card {
+            background: #6F63AD;
+            padding: 20px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .dhon-photo {
+            width: 100%;
+            height: auto;
+            max-height: 700px;
+            object-fit: contain;
+            border-radius: 15px;
+            display: block;
+        }
+
+        .photo-caption {
+            text-align: center;
+            padding: 20px 10px 5px;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        /* PROFILE CARDS */
+
+        .stats-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            color: #082340;
+            padding: 30px;
+            border-radius: 20px;
+            border-left: 8px solid #FCF201;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 25px;
+            color: #6F63AD;
+        }
+
+        .card p {
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .stat {
+            margin: 15px 0;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .stat:last-child {
+            border-bottom: none;
+        }
+
+        .stat strong {
+            color: #082340;
+        }
+
+        /* SKILL CARDS */
+
+        .skills-section {
+            background: #F3F3F3;
+            color: #082340;
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+        }
+
+        .skills-grid {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            border-top: 7px solid #6F63AD;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .skill-card h3 {
+            color: #6F63AD;
+            font-size: 22px;
+        }
+
+        .skill-card p {
+            line-height: 1.7;
+        }
+
+        /* SPECIAL ABILITIES */
+
+        .special-section {
+            padding: 80px 8%;
+            background: #082340;
+        }
+
+        .special-grid {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .special-card {
+            background: #6F63AD;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .special-card h3 {
+            color: #FCF201;
+        }
+
+        .special-card p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        /* EVOLUTION */
+
+        .evolution {
+            background: #FCF201;
+            color: #082340;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .evolution h2 {
+            font-size: 40px;
+        }
+
+        .evolution h3 {
+            font-size: 35px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #061a30;
+            text-align: center;
+            padding: 35px;
+        }
+
+        footer h2 {
+            color: #FCF201;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 50px 20px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <div class="logo">
+            PANTRY <span>BOYZZ.</span>
+        </div>
+
+        <a href="index.html" class="home-button">
+            🏠 BACK TO HOME
+        </a>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <header class="hero">
+
+        <h1>
+            🔥 DHON <span>DANIEL</span>
+        </h1>
+
+        <p>
+            THE LEGENDARY CHARACTER PROFILE
+        </p>
+
+    </header>
+
+
+    <!-- CHARACTER PROFILE -->
+
+    <div class="profile-container">
+
+        <div class="photo-card">
+
+            <img
+                src="photo4.png"
+                alt="Dhon's Character Photo"
+                class="dhon-photo"
+            >
+
+            <div class="photo-caption">
+                🔥 DHON DANIEL 🔥
+            </div>
+
+        </div>
+
+
+        <div class="stats-container">
+
+            <div class="card">
+
+                <h2>📜 CHARACTER INFORMATION</h2>
+
+                <div class="stat">
+                    <strong>NAME:</strong>
+                    DHON DANIEL
+                </div>
+
+                <div class="stat">
+                    <strong>AGE:</strong>
+                    23 (NAHH MF OLD AF)
+                </div>
+
+                <div class="stat">
+                    <strong>RACE:</strong>
+                    RACIST (MEME CLASS)
+                </div>
+
+                <div class="stat">
+                    <strong>CLASS:</strong>
+                    THE UNPREDICTABLE LEGEND
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h2>🧬 ABOUT THE CHARACTER</h2>
+
+                <p>
+                    LOOKS ASIAN/CHINESE AF BUT
+                    DEFINITELY BISAYA.
+                </p>
+
+                <p>
+                    A legendary member of the PANTRY BOYZZ
+                    whose powers remain a mystery.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SKILLS -->
+
+    <section class="skills-section">
+
+        <h2 class="section-title">
+            ⚔️ CHARACTER SKILLS
+        </h2>
+
+        <p class="section-subtitle">
+            THE ABILITIES OF DHON DANIEL
+        </p>
+
+        <div class="skills-grid">
+
+            <div class="skill-card">
+
+                <h3>💪 GREATER STRENGTH</h3>
+
+                <p>
+                    BECAUSE HE WERKAWT.
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <h3>🧠 MATH SKILLS</h3>
+
+                <p>
+                    MF LOOKS THE MOST ASIAN
+                    I EVER SEEN.
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <h3>🔮 MIND READING</h3>
+
+                <p>
+                    CAUSE HE PSYCHO GRADUATE.
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <h3>😎 SEDUCTION</h3>
+
+                <p>
+                    CAN LOOK LIKE GEO ONG FOR AN
+                    INFINITE AMOUNT OF TIME AND
+                    SEDUCE UNLUCKY PREY.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SPECIAL ABILITIES -->
+
+    <section class="special-section">
+
+        <h2 class="section-title">
+            🌟 SPECIAL ABILITIES
+        </h2>
+
+        <p class="section-subtitle" style="color:#ccc;">
+            POWERS BEYOND HUMAN UNDERSTANDING
+        </p>
+
+        <div class="special-grid">
+
+            <div class="special-card">
+
+                <h3>♾️ INNATE SKILL</h3>
+
+                <p>
+                    IMMORTALITY
+                </p>
+
+            </div>
+
+
+            <div class="special-card">
+
+                <h3>💰 RACIAL SKILL</h3>
+
+                <p>
+                    MONEY AND UHMMMM
+                    MORE MOANEY
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EVOLUTION -->
+
+    <section class="evolution">
+
+        <h2>👑 FINAL EVOLUTION PATH</h2>
+
+        <h3>
+            PRESIDENT PROBABLY
+        </h3>
+
+        <p>
+            THE FUTURE REMAINS UNCERTAIN.
+            THE LEGEND CONTINUES.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>PANTRY BOYZZ.</h2>
+
+        <p>
+            DHON DANIEL'S CHARACTER PROFILE
+        </p>
+
+        <a href="index.html" class="home-button">
+            🏠 BACK TO HOME
+        </a>
+
+        <p style="margin-top:30px;">
+            © 2026 PANTRY BOYZZ
+        </p>
+
+    </footer>
+
+</body>
+</html>

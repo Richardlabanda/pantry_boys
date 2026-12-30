@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PANTRY BOYZZ | Official Website</title>
+
+    <style>
+        :root {
+            --orange: #ff7855;
+            --dark: #111b1d;
+            --cream: #f5f2eb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 5;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 25px 7% 25px 10%;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            font-weight: bold;
+            font-style: italic;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+
+        /* SIDE BAR */
+
+        .side-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+
+            width: 55px;
+            background: rgba(10, 15, 16, 0.9);
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 25px 0;
+            color: white;
+            z-index: 6;
+        }
+
+        .side-bar h2 {
+            font-family: Georgia, serif;
+            margin: 0;
+        }
+
+        .side-text {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-size: 10px;
+            letter-spacing: 3px;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(8, 20, 23, 0.92),
+                    rgba(8, 20, 23, 0.70),
+                    rgba(8, 20, 23, 0.25)
+                ),
+                url("photo1.png");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+
+            padding: 120px 9% 100px 12%;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 760px;
+        }
+
+        .hero-small {
+            font-size: 12px;
+            letter-spacing: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 6.5vw, 100px);
+            line-height: 1.02;
+            letter-spacing: -3px;
+            font-weight: 900;
+            margin: 20px 0;
+        }
+
+        .hero h1 span {
+            color: var(--orange);
+        }
+
+        .hero p {
+            max-width: 540px;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #e2e4e3;
+        }
+
+        /* BUTTONS */
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 32px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-orange {
+            background: var(--orange);
+            color: white;
+        }
+
+        .btn-outline {
+            border: 1px solid white;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 100px 9%;
+        }
+
+        .section-label {
+            color: #dd674b;
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: 800;
+        }
+
+        .section-title {
+            font-size: clamp(36px, 5vw, 65px);
+            letter-spacing: -2px;
+            margin: 15px 0 25px;
+        }
+
+        /* ABOUT SECTION */
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9%;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 460px;
+            object-fit: cover;
+        }
+
+        .about-text p {
+            line-height: 1.9;
+            color: #5b6364;
+        }
+
+        .about-text span {
+            color: var(--orange);
+        }
+
+        /* GALLERY */
+
+        .gallery {
+            background: #e8e5de;
+            text-align: center;
+        }
+
+        .slideshow {
+            max-width: 1000px;
+            height: 500px;
+            margin: 40px auto 0;
+            overflow: hidden;
+        }
+
+        .slides {
+            display: flex;
+            height: 100%;
+            animation: slide 12s infinite;
+        }
+
+        .slides img {
+            width: 100%;
+            height: 100%;
+            flex-shrink: 0;
+            object-fit: cover;
+        }
+
+        @keyframes slide {
+            0%, 28% {
+                transform: translateX(0);
+            }
+
+            33%, 61% {
+                transform: translateX(-100%);
+            }
+
+            66%, 94% {
+                transform: translateX(-200%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        /* MEMBERS SECTION */
+
+        .members {
+            background: #142326;
+            color: white;
+            text-align: center;
+        }
+
+        .members-description {
+            color: #aab4b4;
+        }
+
+        .member-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 50px;
+        }
+
+        .member-card {
+            border: 1px solid #435053;
+            padding: 40px 24px;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .member-card:hover {
+            background: #203437;
+            transform: translateY(-8px);
+        }
+
+        .member-icon {
+            font-size: 35px;
+        }
+
+        .member-card h3 {
+            font-size: 23px;
+            margin: 30px 0 12px;
+        }
+
+        .member-card p {
+            color: #bbc5c5;
+            font-size: 14px;
+        }
+
+        .member-button {
+            display: inline-block;
+            margin-top: 25px;
+            color: var(--orange);
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* MISSION */
+
+        .goal {
+            text-align: center;
+        }
+
+        .goal p {
+            max-width: 650px;
+            margin: 15px auto;
+            line-height: 1.9;
+            color: #5b6364;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #10191b;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        footer h2 {
+            font-family: Georgia, serif;
+            font-style: italic;
+        }
+
+        footer p {
+            color: #abb5b5;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 800px) {
+
+            nav {
+                padding: 22px 6% 22px 70px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+            }
+
+            .hero {
+                padding: 180px 7% 90px 80px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 340px;
+            }
+
+            .member-container {
+                grid-template-columns: 1fr;
+            }
+
+            .slideshow {
+                height: 300px;
+            }
+
+            section {
+                padding: 70px 7%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO SECTION -->
+
+    <header class="hero" id="home">
+
+        <!-- SIDE BAR -->
+
+        <div class="side-bar">
+            <h2>P</h2>
+            <div class="side-text">
+                PANTRY BOYZZ • 2026
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+
+        <nav>
+
+            <a href="#home" class="logo">
+                Pantry Boyzz.
+            </a>
+
+            <div class="nav-links">
+                <a href="#home">HOME</a>
+                <a href="#about">ABOUT</a>
+                <a href="#gallery">GALLERY</a>
+                <a href="#members">MEMBERS</a>
+                <a href="#mission">OUR MISSION</a>
+            </div>
+
+        </nav>
+
+        <!-- HERO CONTENT -->
+
+        <div class="hero-content">
+
+            <div class="hero-small">
+                THREE LEGENDS. ONE JOURNEY.
+            </div>
+
+            <h1>
+                THE LEGEND OF<br>
+                <span>PANTRY BOYZZ.</span>
+            </h1>
+
+            <p>
+                THE UNHOLY FUCKERY OF LIGHTING DEATH ITSELF
+            </p>
+
+            <p>
+                Countless unforgettable memories.
+                Our training in Optum, our adventures,
+                and our story, all in one place.
+            </p>
+
+            <div class="buttons">
+
+                <a href="#members" class="btn btn-orange">
+                    MEET THE BOYZZ →
+                </a>
+
+                <a href="#about" class="btn btn-outline">
+                    EXPLORE
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about" id="about">
+
+        <img
+            src="photo2.png"
+            alt="Pantry Boyzz Memories"
+            class="about-image"
+        >
+
+        <div class="about-text">
+
+            <div class="section-label">
+                WHO WE ARE
+            </div>
+
+            <h2 class="section-title">
+                MORE THAN JUST
+                <span>FRIENDS.</span>
+            </h2>
+
+            <p>
+                OUR TRAINING IN OPTUM DOCUMENTED
+                FOR THE NEXT GENERATION TO COME.
+            </p>
+
+            <p>
+                Welcome to the official home of
+                PANTRY BOYZZ, where we document
+                our journey, memories, and adventures.
+            </p>
+
+            <a href="#gallery" class="btn btn-orange">
+                VIEW MEMORIES →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- PHOTO GALLERY -->
+
+    <section class="gallery" id="gallery">
+
+        <div class="section-label">
+            THE GOOD TIMES
+        </div>
+
+        <h2 class="section-title">
+            OUR MEMORIES 📸
+        </h2>
+
+        <p>
+            Every picture tells a story.
+        </p>
+
+        <div class="slideshow">
+
+            <div class="slides">
+
+                <img src="photo1.png" alt="Memory 1">
+
+                <img src="photo2.png" alt="Memory 2">
+
+                <img src="photo3.png" alt="Memory 3">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MEMBERS SECTION -->
+
+    <section class="members" id="members">
+
+        <div class="section-label">
+            THE CREW
+        </div>
+
+        <h2 class="section-title">
+            MEET THE PANTRY BOYZZ 🔥
+        </h2>
+
+        <p class="members-description">
+            Three members. Three personal pockets.
+        </p>
+
+        <div class="member-container">
+
+            <!-- DHON -->
+
+            <div class="member-card">
+
+                <div class="member-icon">🔥</div>
+
+                <h3>DHON DANIEL</h3>
+
+                <p>
+                    Explore Dhon's personal pocket.
+                </p>
+
+                <a href="dhon.html" class="member-button">
+                    ENTER POCKET →
+                </a>
+
+            </div>
+
+
+            <!-- URIAN -->
+
+            <div class="member-card">
+
+                <div class="member-icon">⚡</div>
+
+                <h3>URIAN KYLE IGOT</h3>
+
+                <p>
+                    Explore Urian's personal pocket.
+                </p>
+
+                <a href="urian.html" class="member-button">
+                    ENTER POCKET →
+                </a>
+
+            </div>
+
+
+            <!-- RICHARD -->
+
+            <div class="member-card">
+
+                <div class="member-icon">👑</div>
+
+                <h3>RICHARD LABANDA JR.</h3>
+
+                <p>
+                    Explore Richard's personal pocket.
+                </p>
+
+                <a href="richard.html" class="member-button">
+                    ENTER POCKET →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MISSION SECTION -->
+
+    <section class="goal" id="mission">
+
+        <div class="section-label">
+            WHAT DRIVES US
+        </div>
+
+        <h2 class="section-title">
+            OUR MISSION 🚀
+        </h2>
+
+        <p>
+            TO DOCUMENT AND HAVE FUN AS WE GO ON.
+        </p>
+
+        <p>
+            Creating memories today
+            that will last for generations.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>PANTRY BOYZZ.</h2>
+
+        <p>
+            THREE LEGENDS. ONE STORY.
+        </p>
+
+        <p>
+            © 2026 PANTRY BOYZZ.
+            ALL RIGHTS RESERVED.
+        </p>
+
+    </footer>
+
+</body>
+</html>
